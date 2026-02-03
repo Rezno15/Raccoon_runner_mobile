@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Raccoon Runner - An endless runner game where you dodge obstacles as a nimble raccoon through city alleyways">
+    <title>🦝 Raccoon Runner</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- UI Overlay -->
+        <div id="scoreDisplay" class="score-display">
+            <span class="score-label">SCORE</span>
+            <span id="score" class="score-value">0</span>
+        </div>
+
+        <div id="speedDisplay" class="speed-display">
+            <span class="speed-label">SPEED</span>
+            <span id="speed" class="speed-value">1.0x</span>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="startScreen" class="overlay">
+            <div class="overlay-content">
+                <div class="raccoon-icon">🦝</div>
+                <h1 class="game-title">RACCOON<br>RUNNER</h1>
+                <p class="game-subtitle">Survive the alleyway!</p>
+                <div class="controls-hint">
+                    <div class="control-item">
+                        <span class="key">SPACE</span> or <span class="key">↑</span>
+                        <span class="action">Jump over trash cans</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">↓</span> or <span class="key">S</span>
+                        <span class="action">Duck under wires</span>
+                    </div>
+                </div>
+                <button id="startBtn" class="neon-button">START RUN</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="overlay hidden">
+            <div class="overlay-content">
+                <div class="game-over-icon">💥</div>
+                <h1 class="game-over-title">BUSTED!</h1>
+                <p class="final-score-label">Final Score</p>
+                <p id="finalScore" class="final-score">0</p>
+                <p id="highScore" class="high-score">Best: 0</p>
+                <button id="restartBtn" class="neon-button">TRY AGAIN</button>
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div id="mobileControls" class="mobile-controls">
+            <button id="duckBtn" class="touch-btn duck-btn">
+                <span class="btn-icon">⬇️</span>
+                <span class="btn-label">DUCK</span>
+            </button>
+            <button id="jumpBtn" class="touch-btn jump-btn">
+                <span class="btn-icon">⬆️</span>
+                <span class="btn-label">JUMP</span>
+            </button>
+        </div>
+
+        <!-- Portrait Warning -->
+        <div id="portraitWarning" class="overlay warning-overlay">
+            <div class="overlay-content">
+                <div class="rotate-icon">🔄</div>
+                <h2>PLEASE ROTATE DEVICE</h2>
+                <p>This game is best played in landscape mode.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
